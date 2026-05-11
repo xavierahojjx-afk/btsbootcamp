@@ -23,7 +23,7 @@ export function MemberCard({ name, realName, role, personality, musicalStrengths
             <img 
               src={image} 
               alt={name} 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
           )}
