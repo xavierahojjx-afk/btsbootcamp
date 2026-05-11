@@ -18,7 +18,7 @@ export function MemberCard({ name, realName, role, personality, musicalStrengths
   return (
     <motion.div whileHover={{ y: -5 }}>
       <Card className="overflow-hidden border-none shadow-sm hover:shadow-md transition-shadow">
-        <div className="h-48 w-full relative" style={{ backgroundColor: color, opacity: image ? 1 : 0.8 }}>
+        <div className="h-64 w-full relative" style={{ backgroundColor: color, opacity: image ? 1 : 0.8 }}>
           {image && (
             <img 
               src={image} 
@@ -29,13 +29,7 @@ export function MemberCard({ name, realName, role, personality, musicalStrengths
           )}
         </div>
         <CardContent className="p-6 relative">
-          <div className="absolute -top-12 left-6 bg-background p-1 rounded-full border-2" style={{ borderColor: color }}>
-            <div className="h-20 w-20 rounded-full flex items-center justify-center text-2xl font-bold text-white shadow-inner" style={{ backgroundColor: color }}>
-              {name[0]}
-            </div>
-          </div>
-          
-          <div className="mt-10">
+          <div className="mt-4">
             <div className="flex items-baseline justify-between mb-4">
               <div>
                 <h3 className="text-2xl font-bold" style={{ color }}>{name}</h3>
