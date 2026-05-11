@@ -12,9 +12,10 @@ interface MemberCardProps {
   funFact: string;
   color: string;
   image?: string;
+  imagePosition?: string;
 }
 
-export function MemberCard({ name, realName, role, personality, musicalStrengths, funFact, color, image }: MemberCardProps) {
+export function MemberCard({ name, realName, role, personality, musicalStrengths, funFact, color, image, imagePosition = "center top" }: MemberCardProps) {
   return (
     <motion.div whileHover={{ y: -5 }}>
       <Card className="overflow-hidden border-none shadow-sm hover:shadow-md transition-shadow">
@@ -23,7 +24,8 @@ export function MemberCard({ name, realName, role, personality, musicalStrengths
             <img 
               src={image} 
               alt={name} 
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: imagePosition }}
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
           )}
