@@ -72,8 +72,7 @@ const timeline = [
       "2026: All 7 members completed military service and reunited as a full group — one of the most anticipated comebacks in K-pop history.",
       "The 'Arirang' album was released as a celebration of Korean heritage and homecoming — named after Korea's most beloved traditional folk song.",
       "The album blends BTS's signature pop production with traditional Korean sounds, symbolizing their journey back to their roots after years apart.",
-      "Their reunion concert at Gwanghwamun Gate, Seoul became one of the most streamed live events in history — a full-circle moment for the group and ARMY.",
-      "On May 19, 2026, BTS performs at Levi's Stadium in Santa Clara — their first U.S. stadium show since reuniting, and the concert Stanford GSB students are attending!"
+      "Their reunion concert at Gwanghwamun Gate, Seoul became one of the most streamed live events in history — a full-circle moment for the group and ARMY."
     ]
   }
 ];
