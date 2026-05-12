@@ -66,7 +66,7 @@ const timeline = [
   {
     year: "2026–Present",
     title: "The Reunion & Arirang Comeback",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/BTS_at_the_2019_Melon_Music_Awards.jpg/1280px-BTS_at_the_2019_Melon_Music_Awards.jpg",
+    image: "https://adventurekorea.com/wp-content/uploads/2026/02/image2-4.jpg",
     details: [
       "2026: All 7 members completed military service and reunited as a full group — one of the most anticipated comebacks in K-pop history.",
       "The 'Arirang' album was released as a celebration of Korean heritage and homecoming — named after Korea's most beloved traditional folk song.",
