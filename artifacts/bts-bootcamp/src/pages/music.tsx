@@ -3,6 +3,7 @@ import { albums } from "@/data/albums";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Disc, Star, Music as MusicIcon } from "lucide-react";
+import arirangCover from "@/assets/arirang-cover.png";
 
 const topSongs = [
   // 2026 — Arirang
@@ -37,28 +38,190 @@ const topSongs = [
 ];
 
 const albumCovers: Record<string, string> = {
-  "arirang": "https://ichef.bbci.co.uk/news/480/cpsprodpb/86bc/live/35abef50-238c-11f1-9336-9f1d049f3214.jpg.webp",
-  "anthology": "https://preview.redd.it/240605-bts-2013-2023-photo-collection-v0-fq8942u2mk4d1.jpeg?width=2048&format=pjpg&auto=webp&s=1c4215c4c50c1791fff2eb8ee31756e7496d4cce",
-  "proof": "https://media1.popsugar-assets.com/files/thumbor/jLJPuh085lHZK38Zc8ulCUAyFRU=/fit-in/792x528/top/filters:format_auto():upscale()/2022/05/04/979/n/48749861/b63c87596272fe9b348ec3.81109691_GettyImages-.jpg",
-  "butter": "https://variety.com/wp-content/uploads/2020/08/bts-dynamite-music-video.jpg?w=1000&h=667&crop=1",
-  "be": "https://www.billboard.com/wp-content/uploads/media/BTS-map-of-the-soul-7-press-02-2020-billboard-1548.jpg?w=942&h=628&crop=1",
-  "map-of-the-soul-7": "https://www.billboard.com/wp-content/uploads/media/BTS-map-of-the-soul-7-press-01-2020-billboard-1548.jpg?w=875&h=583&crop=1",
-  "love-yourself-answer": "https://blogs-images.forbes.com/tamarherman/files/2018/01/Image-1-1200x800.jpg",
-  "love-yourself-tear": "https://images.squarespace-cdn.com/content/v1/5aa2069c25bf02363bf5c7c4/1594002989662-KXCNQV9OLAOTNJFVK2GZ/63141160-A2AA-4EE1-A47A-E4A5773D5728_1_201_a.jpeg",
-  "love-yourself-her": "https://static.wikia.nocookie.net/the-bangtan-boys/images/3/34/BTS_Comeback_Show_DNA.jpg/revision/latest/scale-to-width-down/268?cb=20190310195730",
-  "wings": "https://images.squarespace-cdn.com/content/v1/5aa2069c25bf02363bf5c7c4/e86e194c-5336-4258-962c-705cedaf5e7e/BTS-No-More-Dream-2.jpg",
-  "dark-wild": "https://www.generasia.com/w/images/thumb/0/0d/BTS_-_NO_MORE_DREAM_promo.jpg/250px-BTS_-_NO_MORE_DREAM_promo.jpg"
+  "arirang": arirangCover,
+  "anthology": "https://upload.wikimedia.org/wikipedia/en/5/5f/BTS_-_Proof_album_cover.png",
+  "proof": "https://upload.wikimedia.org/wikipedia/en/5/5f/BTS_-_Proof_album_cover.png",
+  "butter": "https://upload.wikimedia.org/wikipedia/en/7/74/BTS_-_Butter_cover.png",
+  "be": "https://upload.wikimedia.org/wikipedia/en/5/5e/BTS_-_BE.png",
+  "map-of-the-soul-7": "https://upload.wikimedia.org/wikipedia/en/4/40/BTS_-_Map_of_the_Soul_7.png",
+  "love-yourself-answer": "https://upload.wikimedia.org/wikipedia/en/3/3a/Love_Yourself_Answer.png",
+  "love-yourself-tear": "https://upload.wikimedia.org/wikipedia/en/8/8d/Love_Yourself_Tear.jpg",
+  "love-yourself-her": "https://upload.wikimedia.org/wikipedia/en/b/b0/BTS_Love_Yourself_Her_album_cover.jpg",
+  "wings": "https://upload.wikimedia.org/wikipedia/en/5/5e/BTS_Wings_cover.jpg",
+  "dark-wild": "https://upload.wikimedia.org/wikipedia/en/d/d4/Dark_%26_Wild.jpg",
 };
 
-const memberSolos = [
-  { artist: "RM", title: "Indigo", year: 2022, description: "Art-pop album exploring identity, love, and humanity. Features collaborations with international artists.", highlight: "Wild Flower, Yun", mood: "Artistic" },
-  { artist: "Jin", title: "The Astronaut", year: 2022, description: "An emotional farewell song gifted by Coldplay before Jin's military service. About departing but returning.", highlight: "The Astronaut", mood: "Heartfelt" },
-  { artist: "SUGA", title: "D-DAY (Agust D)", year: 2023, description: "Final chapter of the Agust D trilogy. A raw, cathartic confrontation with inner demons and societal pressure.", highlight: "Haiku, Snooze, People Pt.2", mood: "Intense" },
-  { artist: "j-hope", title: "Jack In The Box", year: 2022, description: "Genre-defying, dark, ambitious debut solo album. A complete artistic statement away from BTS's usual sound.", highlight: "MORE, Arson", mood: "Bold" },
-  { artist: "Jimin", title: "FACE", year: 2023, description: "Jimin's debut EP facing insecurities and the pressure of expectations. 'Like Crazy' hit #1 on Billboard Hot 100.", highlight: "Like Crazy, Set Me Free Pt.2", mood: "Vulnerable" },
-  { artist: "V", title: "Layover", year: 2023, description: "Mellow, vintage-inspired jazz and R&B. V at his most artistic and experimental.", highlight: "Slow Dancing, Rainy Days", mood: "Dreamy" },
-  { artist: "Jung Kook", title: "Golden", year: 2023, description: "An explosive debut solo album. 'Seven' and 'Standing Next to You' cemented him as a global pop solo artist.", highlight: "Seven, Standing Next to You, 3D", mood: "Versatile" }
+type SoloAlbum = {
+  title: string;
+  year: number;
+  cover: string;
+  description: string;
+  highlights: string[];
+};
+
+type MemberSolo = {
+  artist: string;
+  mood: string;
+  albums: SoloAlbum[];
+};
+
+const memberSolos: MemberSolo[] = [
+  {
+    artist: "RM",
+    mood: "Artistic & Introspective",
+    albums: [
+      {
+        title: "Indigo",
+        year: 2022,
+        cover: "https://upload.wikimedia.org/wikipedia/en/0/09/RM_-_Indigo.png",
+        description: "Art-pop debut exploring identity, love, and humanity with international collaborators including Anderson .Paak, Erykah Badu, and Mahalia.",
+        highlights: ["Wild Flower", "Yun", "Still Life"],
+      },
+      {
+        title: "mono.",
+        year: 2018,
+        cover: "https://upload.wikimedia.org/wikipedia/en/7/74/RM_-_Mono.png",
+        description: "A lo-fi mixtape of wandering and loneliness — RM's most raw and personal introspective work, inspired by travel.",
+        highlights: ["moonchild", "forever rain", "tokyo"],
+      },
+    ],
+  },
+  {
+    artist: "Jin",
+    mood: "Heartfelt",
+    albums: [
+      {
+        title: "Happy",
+        year: 2024,
+        cover: "https://upload.wikimedia.org/wikipedia/en/9/94/Jin_-_Happy.png",
+        description: "Jin's first mini-album after completing military service — a joyful, celebratory return full of bright pop energy and gratitude.",
+        highlights: ["Running Wild", "I'll Be There", "Another Level"],
+      },
+      {
+        title: "The Astronaut",
+        year: 2022,
+        cover: "https://upload.wikimedia.org/wikipedia/en/3/3d/Jin_-_The_Astronaut.png",
+        description: "An emotional farewell single gifted by Coldplay before his military service. A heartfelt letter to ARMY about departing but promising to return.",
+        highlights: ["The Astronaut"],
+      },
+    ],
+  },
+  {
+    artist: "SUGA (Agust D)",
+    mood: "Intense & Raw",
+    albums: [
+      {
+        title: "D-DAY",
+        year: 2023,
+        cover: "https://upload.wikimedia.org/wikipedia/en/3/3b/Agust_D_-_D-Day.png",
+        description: "The final chapter of the Agust D trilogy — a raw, cathartic confrontation with inner demons, fame, and societal pressure.",
+        highlights: ["Haiku", "Snooze", "People Pt.2"],
+      },
+      {
+        title: "D-2",
+        year: 2020,
+        cover: "https://upload.wikimedia.org/wikipedia/en/5/5d/Agust_D_-_D-2.png",
+        description: "A powerful mixtape exploring rage, depression, and critique of the music industry through genre fusion and rapid-fire rap.",
+        highlights: ["Daechwita", "Burn It", "Interlude: Set Me Free"],
+      },
+      {
+        title: "Agust D",
+        year: 2016,
+        cover: "https://upload.wikimedia.org/wikipedia/en/4/4f/Agust_D_mixtape_cover.jpg",
+        description: "SUGA's debut mixtape — unflinchingly honest about mental health, hometown roots, and the cost of chasing dreams.",
+        highlights: ["Give It To Me", "The Last", "724148"],
+      },
+    ],
+  },
+  {
+    artist: "j-hope",
+    mood: "Bold & Versatile",
+    albums: [
+      {
+        title: "Hope on the Street Vol. 1",
+        year: 2024,
+        cover: "https://upload.wikimedia.org/wikipedia/en/0/0e/Hope_on_the_Street_Vol._1.png",
+        description: "A dance-focused album inspired by street dance culture, capturing j-hope's roots as a dancer before he became an idol.",
+        highlights: ["NEURON", "i don't know", "lock / unlock"],
+      },
+      {
+        title: "Jack In The Box",
+        year: 2022,
+        cover: "https://upload.wikimedia.org/wikipedia/en/3/3a/J-Hope_-_Jack_in_the_Box.png",
+        description: "Dark, genre-defying studio debut showcasing j-hope's artistic ambition far beyond his sunny public image.",
+        highlights: ["MORE", "Arson", "Equal Sign"],
+      },
+      {
+        title: "Hope World",
+        year: 2018,
+        cover: "https://upload.wikimedia.org/wikipedia/en/3/39/J-Hope_Hope_World.png",
+        description: "Debut mixtape — bright, playful, and genre-hopping, establishing j-hope's identity as BTS's sunshine with real musical depth.",
+        highlights: ["Daydream", "Hope World", "Airplane"],
+      },
+    ],
+  },
+  {
+    artist: "Jimin",
+    mood: "Vulnerable & Expressive",
+    albums: [
+      {
+        title: "MUSE",
+        year: 2024,
+        cover: "https://upload.wikimedia.org/wikipedia/en/0/0f/Jimin_-_Muse.png",
+        description: "Second album exploring love as a muse for creativity, blending R&B and pop in an emotionally layered sophomore release.",
+        highlights: ["Who", "Smeraldo Garden Marching Band", "Be Mine"],
+      },
+      {
+        title: "FACE",
+        year: 2023,
+        cover: "https://upload.wikimedia.org/wikipedia/en/b/b6/Jimin_-_Face.png",
+        description: "Debut EP confronting insecurities and the pressure of expectations. 'Like Crazy' hit #1 on the Billboard Hot 100.",
+        highlights: ["Like Crazy", "Set Me Free Pt.2", "Face-off"],
+      },
+    ],
+  },
+  {
+    artist: "V",
+    mood: "Dreamy & Artistic",
+    albums: [
+      {
+        title: "Layover",
+        year: 2023,
+        cover: "https://upload.wikimedia.org/wikipedia/en/3/35/V_-_Layover.png",
+        description: "A mellow, vintage-inspired debut blending jazz, R&B, and cinematic soundscapes — V at his most artistic and experimental.",
+        highlights: ["Slow Dancing", "Rainy Days", "Blue"],
+      },
+    ],
+  },
+  {
+    artist: "Jung Kook",
+    mood: "Versatile & Global",
+    albums: [
+      {
+        title: "Golden",
+        year: 2023,
+        cover: "https://upload.wikimedia.org/wikipedia/en/2/2d/Jung_Kook_-_Golden.png",
+        description: "Explosive debut solo album. 'Seven' and 'Standing Next to You' cemented Jung Kook as a mainstream global pop solo artist.",
+        highlights: ["Seven", "Standing Next to You", "3D"],
+      },
+    ],
+  },
 ];
+
+function AlbumCoverImg({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className ?? "w-full h-full object-cover"}
+      onError={(e) => {
+        const t = e.target as HTMLImageElement;
+        t.style.display = "none";
+        if (t.parentElement) t.parentElement.className += " bg-gradient-to-br from-primary/20 to-primary/40";
+      }}
+    />
+  );
+}
 
 export default function Music() {
   return (
@@ -123,7 +286,7 @@ export default function Music() {
           </div>
           <div className="relative border-l-2 border-primary/20 ml-4 md:ml-8 space-y-12 py-4">
             {albums.map((album, idx) => (
-              <motion.div 
+              <motion.div
                 key={album.id}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -132,44 +295,23 @@ export default function Music() {
                 className="relative pl-8 md:pl-12"
               >
                 <div className="absolute -left-[11px] top-1 h-5 w-5 rounded-full bg-background border-4 border-primary" />
-                
+
                 <div className="bg-card border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
-                  <div className="flex flex-col md:flex-row md:items-start gap-4 mb-4">
+                  <div className="flex flex-col md:flex-row md:items-start gap-4">
                     <div className="h-20 w-20 shrink-0 rounded-lg overflow-hidden border shadow-sm bg-primary/10">
-                      <img 
-                        src={albumCovers[album.id]} 
-                        alt={album.title}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          const target = e.target as HTMLElement;
-                          target.style.display = 'none';
-                          target.parentElement!.className = "h-20 w-20 shrink-0 rounded-lg bg-gradient-to-br from-primary/20 to-primary/40";
-                        }}
-                      />
+                      <AlbumCoverImg src={albumCovers[album.id]} alt={album.title} />
                     </div>
                     <div className="flex-grow flex flex-col md:flex-row md:items-start justify-between gap-4">
                       <div>
                         <div className="text-sm font-bold text-primary mb-1">{album.year}</div>
                         <h3 className="text-2xl font-bold">{album.title}</h3>
+                        <Badge variant="secondary" className="mt-2 text-sm">{album.themes}</Badge>
                       </div>
-                      <Badge variant="secondary" className="w-fit text-sm whitespace-nowrap">{album.themes}</Badge>
                     </div>
                   </div>
-                  
-                  <div className="space-y-4 mt-6">
-                    <div>
-                      <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-1">Key Tracks</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {album.keyTracks.map(track => (
-                          <Badge key={track} variant="outline" className="bg-background">{track}</Badge>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div className="bg-secondary/20 p-4 rounded-xl">
-                      <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-1">Why It Matters</h4>
-                      <p className="text-foreground">{album.whyItMatters}</p>
-                    </div>
+
+                  <div className="mt-4 bg-secondary/20 p-4 rounded-xl">
+                    <p className="text-foreground">{album.whyItMatters}</p>
                   </div>
                 </div>
               </motion.div>
@@ -186,36 +328,42 @@ export default function Music() {
             </h2>
             <p className="text-lg text-muted-foreground">Individual eras and artistry.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {memberSolos.map((solo, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {memberSolos.map((member, idx) => (
               <motion.div
-                key={solo.title}
+                key={member.artist}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
               >
                 <Card className="h-full hover:shadow-md transition-all border-primary/20">
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-bold text-primary">{solo.artist}</span>
-                      <span className="text-sm font-medium text-muted-foreground">{solo.year}</span>
-                    </div>
-                    <CardTitle className="text-xl">{solo.title}</CardTitle>
-                    <div className="pt-2">
-                      <Badge variant="secondary" className="text-xs">{solo.mood}</Badge>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-xl text-primary">{member.artist}</CardTitle>
+                      <Badge variant="secondary" className="text-xs">{member.mood}</Badge>
                     </div>
                   </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-sm text-muted-foreground">{solo.description}</p>
-                    <div>
-                      <p className="text-xs font-semibold uppercase text-primary mb-1">Highlights</p>
-                      <div className="flex flex-wrap gap-1">
-                        {solo.highlight.split(', ').map(track => (
-                          <Badge key={track} variant="outline" className="text-xs">{track}</Badge>
-                        ))}
+                  <CardContent className="space-y-5">
+                    {member.albums.map((album) => (
+                      <div key={album.title} className="flex gap-3">
+                        <div className="h-16 w-16 shrink-0 rounded-lg overflow-hidden border shadow-sm bg-primary/10">
+                          <AlbumCoverImg src={album.cover} alt={album.title} />
+                        </div>
+                        <div className="flex-grow min-w-0">
+                          <div className="flex items-baseline gap-2 mb-1">
+                            <span className="font-semibold text-sm">{album.title}</span>
+                            <span className="text-xs text-muted-foreground">{album.year}</span>
+                          </div>
+                          <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{album.description}</p>
+                          <div className="flex flex-wrap gap-1">
+                            {album.highlights.map((track) => (
+                              <Badge key={track} variant="outline" className="text-xs px-1.5 py-0">{track}</Badge>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    ))}
                   </CardContent>
                 </Card>
               </motion.div>
