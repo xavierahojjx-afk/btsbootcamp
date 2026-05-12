@@ -5,11 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { Disc, Star, Music as MusicIcon } from "lucide-react";
 
 const topSongs = [
-  // 2026 — Arirang (embed shows placeholder — no Spotify ID yet for new release)
-  { title: "Swim", spotifyId: "58Hn5c1i69U3o9t6a3d6R1" },
-  { title: "Body to Body", spotifyId: "2O8cRiXXvTCpgOa6eXRXv2" },
+  // 2026 — Arirang
+  { title: "Swim", spotifyId: "68lbSrXDORS51pmyjZv712" },
+  { title: "Body to Body", spotifyId: "02PyZNzTdzA1Nbxycnv93V" },
   // 2023
-  { title: "Take Two", spotifyId: "4k6Uh1HXdhbkQdcX9KRDU7" },
+  { title: "Take Two", spotifyId: "5IAESfJjmOYu7cHyX557kz" },
   // 2021
   { title: "My Universe", spotifyId: "1bWIQPsYQL91z3HtPPR2lI" },
   { title: "Butter", spotifyId: "3VqeTFIvhxu3DIe4eZVzGq" },
@@ -17,19 +17,19 @@ const topSongs = [
   // 2020
   { title: "Life Goes On", spotifyId: "5FVbvttjEvQ8r2BgUcJgNg" },
   { title: "Dynamite", spotifyId: "5aHwYjiSGgJAxy10mBMlDT" },
-  { title: "ON", spotifyId: "5vSrBdKlnFO3TyaW6bNkp3" },
+  { title: "ON", spotifyId: "0fZRNhPJ4AGmwY7rkpdbqK" },
   // 2019
   { title: "Boy With Luv", spotifyId: "5KawlOMHjWeUjQtnuRs22c" },
   // 2018
   { title: "Euphoria", spotifyId: "3p6hnejEQYXkiTO1lAzVc0" },
   { title: "Magic Shop", spotifyId: "2tMBCYj22KxtmkAACIvvk4" },
-  { title: "Fake Love", spotifyId: "3PkpFzBNBVsPnmFdRuoGNq" },
+  { title: "Fake Love", spotifyId: "3aW0ds4A4tSQDIp75FqWTo" },
   // 2017
-  { title: "DNA", spotifyId: "3nAq2hCr1oWAq7C5tBpFYB" },
+  { title: "DNA", spotifyId: "3uRLwBjI2TahxslcMTvpFs" },
   { title: "MIC Drop", spotifyId: "2SYa5Lx1uoCvyDIW4oee9b" },
   { title: "Spring Day", spotifyId: "02q0ZnV2L4XByzEvWZJqBC" },
   // 2016
-  { title: "Blood Sweat & Tears", spotifyId: "7iuB4bvOkLNMpFrmH8OKQR" },
+  { title: "Blood Sweat & Tears", spotifyId: "0oSNOJEcBIKNcQzRc5TfyR" },
   { title: "Run BTS", spotifyId: "69xohKu8C1fsflYAiSNbwM" },
   // 2015
   { title: "I Need U", spotifyId: "2ySKRXKN58cbIlY1cxd80y" },
