@@ -21,6 +21,7 @@ const topSongs = [
   // 2019
   { title: "Boy With Luv", spotifyId: "5KawlOMHjWeUjQtnuRs22c" },
   // 2018
+  { title: "Epiphany", spotifyId: "6L88EH68XwlaXwvChlTS41" },
   { title: "Euphoria", spotifyId: "3p6hnejEQYXkiTO1lAzVc0" },
   { title: "Magic Shop", spotifyId: "2tMBCYj22KxtmkAACIvvk4" },
   { title: "Fake Love", spotifyId: "3aW0ds4A4tSQDIp75FqWTo" },
