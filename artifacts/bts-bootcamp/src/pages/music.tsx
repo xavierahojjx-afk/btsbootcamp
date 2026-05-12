@@ -355,7 +355,7 @@ export default function Music() {
                             <span className="font-semibold text-sm">{album.title}</span>
                             <span className="text-xs text-muted-foreground">{album.year}</span>
                           </div>
-                          <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{album.description}</p>
+                          <p className="text-xs text-muted-foreground mb-2">{album.description}</p>
                           <div className="flex flex-wrap gap-1">
                             {album.highlights.map((track) => (
                               <Badge key={track} variant="outline" className="text-xs px-1.5 py-0">{track}</Badge>
