@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { members } from "@/data/members";
 import { MemberCard } from "@/components/MemberCard";
+import arirangCover from "@/assets/arirang-cover.png";
 
 const timeline = [
   {
@@ -66,7 +67,7 @@ const timeline = [
   {
     year: "2026–Present",
     title: "The Reunion & Arirang Comeback",
-    image: "/arirang-cover.png",
+    image: arirangCover,
     details: [
       "2026: All 7 members completed military service and reunited as a full group — one of the most anticipated comebacks in K-pop history.",
       "The 'Arirang' album was released as a celebration of Korean heritage and homecoming — named after Korea's most beloved traditional folk song.",
