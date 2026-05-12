@@ -1,8 +1,11 @@
 export const performances: Record<string, { title: string; year: number; why: string; youtubeId: string | null }[]> = {
   "Award Shows": [
-    { title: "Grammy 2021 — Dynamite", year: 2021, why: "BTS's Grammy Awards performance of Dynamite filmed across multiple iconic Seoul locations. The first K-pop act to perform on the Grammy stage. Watched by over 28 million people.", youtubeId: "6wsUSfHoYFc" },
+    { title: "Grammy 2021 — Dynamite", year: 2021, why: "BTS performed Dynamite live at the 63rd Grammy Awards — the first K-pop act to perform on the Grammy stage. A historic moment watched by tens of millions worldwide.", youtubeId: "jWRMXiHhDjc" },
+    { title: "Grammy 2022 — Butter", year: 2022, why: "A slick, stylish performance of Butter at the 64th Grammy Awards, cementing BTS as a permanent fixture on the world's biggest music stage.", youtubeId: "HbkBVxU5K5A" },
+    { title: "AMAs 2021 — Life Goes On / Dynamite", year: 2021, why: "An emotional two-song set at the American Music Awards — Life Goes On into Dynamite. A perfect encapsulation of the two sides of their pandemic-era music.", youtubeId: "aATvjIeU3cA" },
+    { title: "Billboard Music Awards — Boy With Luv", year: 2019, why: "BTS and Halsey brought Boy With Luv to the Billboard Music Awards in a high-energy, pastel-drenched performance that introduced them to millions of new fans.", youtubeId: "WmBFO9YDLlo" },
+    { title: "AMAs — My Universe (Coldplay x BTS)", year: 2021, why: "Coldplay and BTS performed their collab My Universe live at the AMAs — one of the most-watched award show performances of 2021.", youtubeId: "9L3aw9PfDpw" },
     { title: "AMAs 2017 — DNA", year: 2017, why: "BTS's first major US award show performance. They arrived as relative unknowns and left as international superstars. The crowd erupted for an act almost no one had heard of six months prior.", youtubeId: "rH1PVvFj8cE" },
-    { title: "Billboard Music Awards 2018 — DNA/Go Go", year: 2018, why: "Following their historic BBMA Social Artist win in 2017, this performance solidified their crossover appeal. The stage production was a giant leap from their debut.", youtubeId: "CVRsDpihaEs" },
     { title: "Melon Music Awards 2018 — IDOL", year: 2018, why: "IDOL performed in front of thousands of fans in Seoul. The pansori-influenced choreography and production design became instantly iconic.", youtubeId: "pBuZEGYXA6E" }
   ],
   "TV & Concert Highlights": [
