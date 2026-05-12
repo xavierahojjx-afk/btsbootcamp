@@ -5,31 +5,34 @@ import { Badge } from "@/components/ui/badge";
 import { Disc, Star, Music as MusicIcon } from "lucide-react";
 
 const topSongs = [
-  // 2026 — Arirang
+  // 2026 — Arirang (embed shows placeholder — no Spotify ID yet for new release)
   { title: "Swim", spotifyId: "58Hn5c1i69U3o9t6a3d6R1" },
   { title: "Body to Body", spotifyId: "2O8cRiXXvTCpgOa6eXRXv2" },
+  // 2023
+  { title: "Take Two", spotifyId: "4k6Uh1HXdhbkQdcX9KRDU7" },
   // 2021
-  { title: "My Universe", spotifyId: "7z9n8Q0icbgvXqx6LlKNGg" },
-  { title: "Butter", spotifyId: "3DXncPQOG4VBw3QHh3S817" },
+  { title: "My Universe", spotifyId: "1bWIQPsYQL91z3HtPPR2lI" },
+  { title: "Butter", spotifyId: "3VqeTFIvhxu3DIe4eZVzGq" },
+  { title: "Permission to Dance", spotifyId: "3XYRV7ZSHqIRDG87DKTtry" },
   // 2020
-  { title: "Life Goes On", spotifyId: "4JWbH50WabthGhmtduR8b9" },
-  { title: "Dynamite", spotifyId: "6CmEiwG6PRrEjPrN6CJYQq" },
-  { title: "ON", spotifyId: "0fZRNhPJ4AGmwY7rkpdbqK" },
+  { title: "Life Goes On", spotifyId: "5FVbvttjEvQ8r2BgUcJgNg" },
+  { title: "Dynamite", spotifyId: "5aHwYjiSGgJAxy10mBMlDT" },
+  { title: "ON", spotifyId: "5vSrBdKlnFO3TyaW6bNkp3" },
   // 2019
-  { title: "Boy With Luv", spotifyId: "4yodkgQH2SuXMHwMnR35Sp" },
+  { title: "Boy With Luv", spotifyId: "5KawlOMHjWeUjQtnuRs22c" },
   // 2018
-  { title: "Epiphany", spotifyId: "4y2KDvhrb3BInMW8X5bZGh" },
-  { title: "Mikrokosmos", spotifyId: "3MHDPbKH8MAzOvHPMQmBV4" },
-  { title: "Magic Shop", spotifyId: "4Bkh5uDlP14vneIoRG0umC" },
-  { title: "Fake Love", spotifyId: "10qh06Tlh1swi7GsDVbxk6" },
+  { title: "Euphoria", spotifyId: "3p6hnejEQYXkiTO1lAzVc0" },
+  { title: "Magic Shop", spotifyId: "2tMBCYj22KxtmkAACIvvk4" },
+  { title: "Fake Love", spotifyId: "3PkpFzBNBVsPnmFdRuoGNq" },
   // 2017
-  { title: "DNA", spotifyId: "5SE57ljOIUJ1ybL9U6CuBH" },
-  { title: "Mic Drop", spotifyId: "3MpwwsTFVtbEunR1dUMJUc" },
+  { title: "DNA", spotifyId: "3nAq2hCr1oWAq7C5tBpFYB" },
+  { title: "MIC Drop", spotifyId: "2SYa5Lx1uoCvyDIW4oee9b" },
   { title: "Spring Day", spotifyId: "02q0ZnV2L4XByzEvWZJqBC" },
   // 2016
-  { title: "Blood Sweat & Tears", spotifyId: "74BEdRSCBbSGYJe2TQvcrR" },
+  { title: "Blood Sweat & Tears", spotifyId: "7iuB4bvOkLNMpFrmH8OKQR" },
+  { title: "Run BTS", spotifyId: "69xohKu8C1fsflYAiSNbwM" },
   // 2015
-  { title: "I Need U", spotifyId: "3znJC1qQ4H4OHmteu5atiX" },
+  { title: "I Need U", spotifyId: "2ySKRXKN58cbIlY1cxd80y" },
 ];
 
 const albumCovers: Record<string, string> = {
