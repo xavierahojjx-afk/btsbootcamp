@@ -53,15 +53,26 @@ const timeline = [
     ]
   },
   {
-    year: "2022–Present",
-    title: "Solo Eras & Comeback",
+    year: "2022–2025",
+    title: "Solo Eras & Military Service",
     image: "https://media1.popsugar-assets.com/files/thumbor/jLJPuh085lHZK38Zc8ulCUAyFRU=/fit-in/792x528/top/filters:format_auto():upscale()/2022/05/04/979/n/48749861/b63c87596272fe9b348ec3.81109691_GettyImages-.jpg",
     details: [
       "'Proof' (2022) anthology released to celebrate 9 years — a deeply personal career retrospective with unreleased demos, behind-the-scenes tracks, and fan favorites.",
       "Each member pursued solo work: RM released 'Indigo', j-hope 'Jack in the Box', SUGA 'D-DAY (Agust D)', Jimin's 'Like Crazy' hit #1 Hot 100, V released 'Layover', Jung Kook's 'Golden' album broke streaming records.",
-      "2023–2025: All members fulfilled mandatory Korean military service — Jung Kook (last to enlist) discharged in 2025.",
-      "2026: All 7 members reunited. The 'Arirang' album was released — a celebration of Korean heritage and homecoming.",
-      "Their reunion concert at Gwanghwamun Gate, Seoul became one of the most streamed live events in history."
+      "2023–2025: All members fulfilled mandatory Korean military service — a tradition in South Korea. Jin enlisted first (December 2022), Jung Kook was last to discharge (June 2025).",
+      "Even during service, their solo releases continued charting globally and ARMY kept the fandom alive worldwide."
+    ]
+  },
+  {
+    year: "2026–Present",
+    title: "The Reunion & Arirang Comeback",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/BTS_at_the_2019_Melon_Music_Awards.jpg/1280px-BTS_at_the_2019_Melon_Music_Awards.jpg",
+    details: [
+      "2026: All 7 members completed military service and reunited as a full group — one of the most anticipated comebacks in K-pop history.",
+      "The 'Arirang' album was released as a celebration of Korean heritage and homecoming — named after Korea's most beloved traditional folk song.",
+      "The album blends BTS's signature pop production with traditional Korean sounds, symbolizing their journey back to their roots after years apart.",
+      "Their reunion concert at Gwanghwamun Gate, Seoul became one of the most streamed live events in history — a full-circle moment for the group and ARMY.",
+      "On May 19, 2026, BTS performs at Levi's Stadium in Santa Clara — their first U.S. stadium show since reuniting, and the concert Stanford GSB students are attending!"
     ]
   }
 ];
