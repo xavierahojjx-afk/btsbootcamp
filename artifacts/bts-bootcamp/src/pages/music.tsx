@@ -20,8 +20,6 @@ const topSongs = [
   { title: "Epiphany", spotifyId: "4y2KDvhrb3BInMW8X5bZGh" }, 
   { title: "My Universe", spotifyId: "7z9n8Q0icbgvXqx6LlKNGg" }, 
   { title: "Life Goes On", spotifyId: "4JWbH50WabthGhmtduR8b9" },
-  { title: "Swim", spotifyId: "58Hn5c1i69U3o9t6a3d6R1" }, 
-  { title: "Body to Body", spotifyId: "58Hn5c1i69U3o9t6a3d6R1" }, 
 ];
 
 const albumCovers: Record<string, string> = {
