@@ -5,21 +5,31 @@ import { Badge } from "@/components/ui/badge";
 import { Disc, Star, Music as MusicIcon } from "lucide-react";
 
 const topSongs = [
-  { title: "Spring Day", spotifyId: "02q0ZnV2L4XByzEvWZJqBC" },
-  { title: "Blood Sweat & Tears", spotifyId: "74BEdRSCBbSGYJe2TQvcrR" },
-  { title: "Dynamite", spotifyId: "6CmEiwG6PRrEjPrN6CJYQq" },
-  { title: "Fake Love", spotifyId: "10qh06Tlh1swi7GsDVbxk6" },
-  { title: "Mic Drop", spotifyId: "3MpwwsTFVtbEunR1dUMJUc" },
-  { title: "DNA", spotifyId: "5SE57ljOIUJ1ybL9U6CuBH" },
-  { title: "Boy With Luv", spotifyId: "4yodkgQH2SuXMHwMnR35Sp" },
-  { title: "I Need U", spotifyId: "3znJC1qQ4H4OHmteu5atiX" },
-  { title: "Magic Shop", spotifyId: "4Bkh5uDlP14vneIoRG0umC" },
-  { title: "Mikrokosmos", spotifyId: "3MHDPbKH8MAzOvHPMQmBV4" }, 
-  { title: "ON", spotifyId: "0fZRNhPJ4AGmwY7rkpdbqK" },
+  // 2026 — Arirang
+  { title: "Swim", spotifyId: "58Hn5c1i69U3o9t6a3d6R1" },
+  { title: "Body to Body", spotifyId: "2O8cRiXXvTCpgOa6eXRXv2" },
+  // 2021
+  { title: "My Universe", spotifyId: "7z9n8Q0icbgvXqx6LlKNGg" },
   { title: "Butter", spotifyId: "3DXncPQOG4VBw3QHh3S817" },
-  { title: "Epiphany", spotifyId: "4y2KDvhrb3BInMW8X5bZGh" }, 
-  { title: "My Universe", spotifyId: "7z9n8Q0icbgvXqx6LlKNGg" }, 
+  // 2020
   { title: "Life Goes On", spotifyId: "4JWbH50WabthGhmtduR8b9" },
+  { title: "Dynamite", spotifyId: "6CmEiwG6PRrEjPrN6CJYQq" },
+  { title: "ON", spotifyId: "0fZRNhPJ4AGmwY7rkpdbqK" },
+  // 2019
+  { title: "Boy With Luv", spotifyId: "4yodkgQH2SuXMHwMnR35Sp" },
+  // 2018
+  { title: "Epiphany", spotifyId: "4y2KDvhrb3BInMW8X5bZGh" },
+  { title: "Mikrokosmos", spotifyId: "3MHDPbKH8MAzOvHPMQmBV4" },
+  { title: "Magic Shop", spotifyId: "4Bkh5uDlP14vneIoRG0umC" },
+  { title: "Fake Love", spotifyId: "10qh06Tlh1swi7GsDVbxk6" },
+  // 2017
+  { title: "DNA", spotifyId: "5SE57ljOIUJ1ybL9U6CuBH" },
+  { title: "Mic Drop", spotifyId: "3MpwwsTFVtbEunR1dUMJUc" },
+  { title: "Spring Day", spotifyId: "02q0ZnV2L4XByzEvWZJqBC" },
+  // 2016
+  { title: "Blood Sweat & Tears", spotifyId: "74BEdRSCBbSGYJe2TQvcrR" },
+  // 2015
+  { title: "I Need U", spotifyId: "3znJC1qQ4H4OHmteu5atiX" },
 ];
 
 const albumCovers: Record<string, string> = {
