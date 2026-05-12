@@ -101,7 +101,6 @@ export default function Home() {
         </div>
       </section>
 
-      <p className="text-center text-sm text-muted-foreground">Made with love by Parul Verma and Xaviera Ho</p>
     </motion.div>
   );
 }
