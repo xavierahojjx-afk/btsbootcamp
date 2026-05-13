@@ -27,7 +27,7 @@ export const performances: Record<string, { title: string; year: number; why: st
   ],
   "Interviews": [
     { title: "BTS — WIRED Autocomplete Interview", year: 2025, why: "BTS answers the internet's most searched questions about them. Hilarious, surprising, and deeply revealing about how the world sees them.", youtubeId: "qsobCAGiuRU" },
-    { title: "BTS — Hot Ones", year: 2026, why: "BTS tackles progressively spicier chicken wings while answering probing questions from Sean Evans. The episode broke Hot Ones viewership records.", youtubeId: "K_jmH9YNIWU" },
+    { title: "BTS — Hot Ones", year: 2021, why: "BTS tackles progressively spicier chicken wings while answering probing questions from Sean Evans — and breaks another record along the way.", youtubeId: "HYhyDjGhJEY" },
     { title: "BTS — WIRED Autocomplete Interview (Earlier)", year: 2019, why: "An earlier WIRED interview showing a younger, slightly more reserved BTS. Compare this to the recent version to see how much they've grown.", youtubeId: "5lfnT1HdmuM" },
     { title: "BTS — The Tonight Show with Jimmy Fallon", year: 2021, why: "A full BTS takeover of The Tonight Show. Interviews, performances, behind-the-scenes moments. Jimmy Fallon at his most starstruck.", youtubeId: "QV7lClfeYNY" }
   ]
