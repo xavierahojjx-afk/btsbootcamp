@@ -6,12 +6,12 @@ export const performances: Record<string, { title: string; year: number; why: st
     { title: "Billboard Music Awards — Boy With Luv", year: 2019, why: "BTS and Halsey brought Boy With Luv to the Billboard Music Awards in a high-energy, pastel-drenched performance that introduced them to millions of new fans.", youtubeId: "WmBFO9YDLlo" },
     { title: "AMAs — My Universe (Coldplay x BTS)", year: 2021, why: "Coldplay and BTS performed their collab My Universe live at the AMAs — one of the most-watched award show performances of 2021.", youtubeId: "9L3aw9PfDpw" },
     { title: "AMAs 2017 — DNA", year: 2017, why: "BTS's first major US award show performance. They arrived as relative unknowns and left as international superstars. The crowd erupted for an act almost no one had heard of six months prior.", youtubeId: "rH1PVvFj8cE" },
-    { title: "Melon Music Awards 2018 — IDOL", year: 2018, why: "IDOL performed in front of thousands of fans in Seoul. The pansori-influenced choreography and production design became instantly iconic.", youtubeId: "pBuZEGYXA6E" }
+    { title: "Melon Music Awards 2018 — IDOL", year: 2018, why: "IDOL performed in front of thousands of fans in Seoul. The pansori-influenced choreography and production design became instantly iconic.", youtubeId: "9NZW0Utv2jg" }
   ],
   "Special Highlights": [
     { title: "Permission to Dance at the United Nations", year: 2021, why: "BTS performed Permission to Dance live at the UN General Assembly — the first K-pop group to do so. A message of hope performed on the world's biggest diplomatic stage.", youtubeId: "9SmQOZWNyWE" },
     { title: "ON — Grand Central Terminal (Tonight Show)", year: 2020, why: "BTS performed ON live at Grand Central Terminal for The Tonight Show — an unforgettable setting for one of their most powerful songs.", youtubeId: "MZh-w2nysuI" },
-    { title: "Boy With Luv — Saturday Night Live", year: 2019, why: "Their SNL debut in 2019 introduced them to a mainstream US audience. The colorful, infectious performance made millions of new fans overnight.", youtubeId: "O4NB73HTlxI" },
+    { title: "BTS Performs \"2.0\" at Guggenheim New York", year: 2019, why: "BTS performed their song 2.0 live at the Guggenheim Museum in New York for The Tonight Show — an intimate, stunning performance in one of the world's most iconic art spaces.", youtubeId: "xewcmM_msiY" },
     { title: "BTS Performs a Concert in the Crosswalk", year: 2019, why: "BTS took over a busy New York crosswalk for a full live concert on The Late Late Show with James Corden — one of the most joyful and chaotic BTS moments ever captured on TV.", youtubeId: "A8KQhwmdZIw" }
   ],
   "Dance Practices": [
