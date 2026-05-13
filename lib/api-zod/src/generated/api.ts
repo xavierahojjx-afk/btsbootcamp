@@ -14,3 +14,51 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns all entries sorted by total score descending, then total time ascending
+ * @summary Get all leaderboard entries
+ */
+export const GetLeaderboardResponseItem = zod.object({
+  username: zod.string(),
+  scoreBeginner: zod.number(),
+  scoreIntermediate: zod.number(),
+  scoreAdvanced: zod.number(),
+  timeBeginner: zod.number(),
+  timeIntermediate: zod.number(),
+  timeAdvanced: zod.number(),
+  totalScore: zod.number(),
+  totalTime: zod.number(),
+  updatedAt: zod.string().nullish(),
+});
+export const GetLeaderboardResponse = zod.array(GetLeaderboardResponseItem);
+
+/**
+ * Upserts a user's best scores and times by username
+ * @summary Create or update a leaderboard entry
+ */
+
+export const UpsertLeaderboardEntryBody = zod.object({
+  username: zod.string().min(1),
+  scoreBeginner: zod.number(),
+  scoreIntermediate: zod.number(),
+  scoreAdvanced: zod.number(),
+  timeBeginner: zod.number(),
+  timeIntermediate: zod.number(),
+  timeAdvanced: zod.number(),
+  totalScore: zod.number(),
+  totalTime: zod.number(),
+});
+
+export const UpsertLeaderboardEntryResponse = zod.object({
+  username: zod.string(),
+  scoreBeginner: zod.number(),
+  scoreIntermediate: zod.number(),
+  scoreAdvanced: zod.number(),
+  timeBeginner: zod.number(),
+  timeIntermediate: zod.number(),
+  timeAdvanced: zod.number(),
+  totalScore: zod.number(),
+  totalTime: zod.number(),
+  updatedAt: zod.string().nullish(),
+});

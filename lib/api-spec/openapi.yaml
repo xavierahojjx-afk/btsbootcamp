@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: leaderboard
+    description: Leaderboard operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,39 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get all leaderboard entries
+      description: Returns all entries sorted by total score descending, then total time ascending
+      responses:
+        "200":
+          description: Leaderboard entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+    post:
+      operationId: upsertLeaderboardEntry
+      tags: [leaderboard]
+      summary: Create or update a leaderboard entry
+      description: Upserts a user's best scores and times by username
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaderboardEntryInput"
+      responses:
+        "200":
+          description: Upserted entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaderboardEntry"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +68,68 @@ components:
           type: string
       required:
         - status
-
+    LeaderboardEntry:
+      type: object
+      required:
+        - username
+        - scoreBeginner
+        - scoreIntermediate
+        - scoreAdvanced
+        - timeBeginner
+        - timeIntermediate
+        - timeAdvanced
+        - totalScore
+        - totalTime
+      properties:
+        username:
+          type: string
+        scoreBeginner:
+          type: integer
+        scoreIntermediate:
+          type: integer
+        scoreAdvanced:
+          type: integer
+        timeBeginner:
+          type: integer
+        timeIntermediate:
+          type: integer
+        timeAdvanced:
+          type: integer
+        totalScore:
+          type: integer
+        totalTime:
+          type: integer
+        updatedAt:
+          type: ["string", "null"]
+    LeaderboardEntryInput:
+      type: object
+      required:
+        - username
+        - scoreBeginner
+        - scoreIntermediate
+        - scoreAdvanced
+        - timeBeginner
+        - timeIntermediate
+        - timeAdvanced
+        - totalScore
+        - totalTime
+      properties:
+        username:
+          type: string
+          minLength: 1
+        scoreBeginner:
+          type: integer
+        scoreIntermediate:
+          type: integer
+        scoreAdvanced:
+          type: integer
+        timeBeginner:
+          type: integer
+        timeIntermediate:
+          type: integer
+        timeAdvanced:
+          type: integer
+        totalScore:
+          type: integer
+        totalTime:
+          type: integer

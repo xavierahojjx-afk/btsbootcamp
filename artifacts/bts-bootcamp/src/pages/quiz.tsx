@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLeaderboard, LeaderboardEntry } from "@/hooks/useLeaderboard";
+import { useUpsertLeaderboardEntry } from "@workspace/api-client-react";
 import { Trophy, ArrowRight, Lock, Unlock, Medal } from "lucide-react";
 import Confetti from "react-confetti";
 
@@ -18,6 +19,7 @@ type Phase = "LevelSelect" | "UsernameEntry" | "Quiz" | "Results";
 export default function Quiz() {
   const [, setLocation] = useLocation();
   const { saveEntry } = useLeaderboard();
+  const upsertMutation = useUpsertLeaderboardEntry();
   const startTimeRef = useRef<number>(0);
 
   const [scores, setScores] = useState<{ beginner: number | null, intermediate: number | null, advanced: number | null }>({
@@ -138,6 +140,20 @@ export default function Quiz() {
         totalScore,
         totalTime,
         updatedAt: new Date().toISOString(),
+      });
+
+      upsertMutation.mutate({
+        data: {
+          username: username.trim(),
+          scoreBeginner: newScores.beginner || 0,
+          scoreIntermediate: newScores.intermediate || 0,
+          scoreAdvanced: newScores.advanced || 0,
+          timeBeginner: times.beginner,
+          timeIntermediate: times.intermediate,
+          timeAdvanced: times.advanced,
+          totalScore,
+          totalTime,
+        },
       });
     }
 

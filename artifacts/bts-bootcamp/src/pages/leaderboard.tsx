@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { useLeaderboard } from "@/hooks/useLeaderboard";
+import { useGetLeaderboard } from "@workspace/api-client-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Medal, Award, Clock, ArrowLeft } from "lucide-react";
+import { Trophy, Medal, Award, Clock, ArrowLeft, Loader2 } from "lucide-react";
 
 function formatTime(ms: number): string {
   if (ms === 0) return "—";
@@ -15,17 +15,17 @@ function formatTime(ms: number): string {
   return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 }
 
-function ScoreCell({ score, max = 10 }: { score: number; max?: number }) {
-  if (score === 0) return <span className="text-muted-foreground/50">—</span>;
+function ScoreCell({ score }: { score: number }) {
+  if (score === 0) return <span className="text-muted-foreground/40">—</span>;
   return (
     <span className={score >= 8 ? "text-primary font-bold" : "font-medium"}>
-      {score}/{max}
+      {score}/10
     </span>
   );
 }
 
 export default function Leaderboard() {
-  const { leaderboard } = useLeaderboard();
+  const { data: entries = [], isLoading, isError } = useGetLeaderboard();
   const [currentUsername, setCurrentUsername] = useState<string | null>(null);
 
   useEffect(() => {
@@ -33,11 +33,11 @@ export default function Leaderboard() {
     if (stored) setCurrentUsername(stored);
   }, []);
 
-  const sorted = [...leaderboard].sort((a, b) => {
+  const sorted = [...entries].sort((a, b) => {
     if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
-    if (a.totalTime !== 0 && b.totalTime !== 0) return a.totalTime - b.totalTime;
-    if (a.totalTime !== 0) return -1;
-    if (b.totalTime !== 0) return 1;
+    if (a.totalTime > 0 && b.totalTime > 0) return a.totalTime - b.totalTime;
+    if (a.totalTime > 0) return -1;
+    if (b.totalTime > 0) return 1;
     return 0;
   });
 
@@ -70,7 +70,19 @@ export default function Leaderboard() {
         <p className="text-muted-foreground">Ranked by total correct answers out of 30. Ties broken by fastest combined time.</p>
       </div>
 
-      {sorted.length === 0 ? (
+      {isLoading && (
+        <div className="flex justify-center py-16">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      )}
+
+      {isError && (
+        <Card className="p-10 text-center space-y-3 border-dashed text-muted-foreground">
+          <p>Couldn't load the leaderboard right now. Try refreshing the page.</p>
+        </Card>
+      )}
+
+      {!isLoading && !isError && sorted.length === 0 && (
         <Card className="p-16 text-center space-y-4 border-dashed">
           <Trophy className="h-12 w-12 mx-auto text-muted-foreground/40" />
           <p className="text-lg font-medium text-muted-foreground">No scores yet.</p>
@@ -79,7 +91,9 @@ export default function Leaderboard() {
             <Button className="mt-4">Take the Quiz</Button>
           </Link>
         </Card>
-      ) : (
+      )}
+
+      {!isLoading && !isError && sorted.length > 0 && (
         <Card className="overflow-hidden border-primary/20 shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
@@ -118,13 +132,13 @@ export default function Leaderboard() {
                         </span>
                       </td>
                       <td className="px-5 py-4 text-center font-mono">
-                        <ScoreCell score={entry.scores.beginner} />
+                        <ScoreCell score={entry.scoreBeginner} />
                       </td>
                       <td className="px-5 py-4 text-center font-mono">
-                        <ScoreCell score={entry.scores.intermediate} />
+                        <ScoreCell score={entry.scoreIntermediate} />
                       </td>
                       <td className="px-5 py-4 text-center font-mono">
-                        <ScoreCell score={entry.scores.advanced} />
+                        <ScoreCell score={entry.scoreAdvanced} />
                       </td>
                       <td className="px-5 py-4 text-center">
                         <span className="font-black text-lg text-primary font-mono">
@@ -145,7 +159,7 @@ export default function Leaderboard() {
       )}
 
       <p className="text-center text-xs text-muted-foreground">
-        Scores are saved locally in your browser. Take all 3 levels to maximise your total!
+        Scores are shared across all players. Take all 3 levels to maximise your total!
       </p>
     </motion.div>
   );

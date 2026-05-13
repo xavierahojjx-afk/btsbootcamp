@@ -8,3 +8,30 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface LeaderboardEntry {
+  username: string;
+  scoreBeginner: number;
+  scoreIntermediate: number;
+  scoreAdvanced: number;
+  timeBeginner: number;
+  timeIntermediate: number;
+  timeAdvanced: number;
+  totalScore: number;
+  totalTime: number;
+  /** @nullable */
+  updatedAt?: string | null;
+}
+
+export interface LeaderboardEntryInput {
+  /** @minLength 1 */
+  username: string;
+  scoreBeginner: number;
+  scoreIntermediate: number;
+  scoreAdvanced: number;
+  timeBeginner: number;
+  timeIntermediate: number;
+  timeAdvanced: number;
+  totalScore: number;
+  totalTime: number;
+}
