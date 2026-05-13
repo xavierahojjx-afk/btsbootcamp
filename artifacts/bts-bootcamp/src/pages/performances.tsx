@@ -56,7 +56,6 @@ export default function Performances() {
                     <CardHeader>
                       <div className="flex items-center justify-between mb-2">
                         <CardTitle className="text-xl">{item.title}</CardTitle>
-                        <span className="text-sm font-bold text-primary bg-primary/10 px-2 py-1 rounded">{item.year}</span>
                       </div>
                       <CardDescription className="text-base text-foreground leading-relaxed">
                         {item.why}
