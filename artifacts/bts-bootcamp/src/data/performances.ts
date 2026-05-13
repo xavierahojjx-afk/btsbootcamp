@@ -8,11 +8,11 @@ export const performances: Record<string, { title: string; year: number; why: st
     { title: "AMAs 2017 — DNA", year: 2017, why: "BTS's first major US award show performance. They arrived as relative unknowns and left as international superstars. The crowd erupted for an act almost no one had heard of six months prior.", youtubeId: "rH1PVvFj8cE" },
     { title: "Melon Music Awards 2018 — IDOL", year: 2018, why: "IDOL performed in front of thousands of fans in Seoul. The pansori-influenced choreography and production design became instantly iconic.", youtubeId: "pBuZEGYXA6E" }
   ],
-  "TV & Concert Highlights": [
-    { title: "Permission to Dance at the United Nations", year: 2021, why: "BTS performed Permission to Dance live at the UN General Assembly — the first K-pop group to do so. A message of hope performed on the world's biggest diplomatic stage.", youtubeId: "CuklIb9d3fI" },
-    { title: "Speak Yourself — Wembley Stadium", year: 2019, why: "BTS sold out Wembley Stadium (capacity 90,000) in under 90 minutes — the first Korean act ever to headline the iconic venue. One of the greatest stadium performances in modern pop.", youtubeId: "v90p4F75n2s" },
-    { title: "ON — Kinetic Manifesto Film", year: 2020, why: "The most cinematic performance BTS has ever staged. A full orchestra, marching band, and 200+ dancers in Times Square. This is the visual scale BTS operates at.", youtubeId: "gwMa6gpoE9I" },
-    { title: "Boy With Luv — Saturday Night Live", year: 2019, why: "Their SNL debut in 2019 introduced them to a mainstream US audience. The colorful, infectious performance made millions of new fans overnight.", youtubeId: "O4NB73HTlxI" }
+  "Special Highlights": [
+    { title: "Permission to Dance at the United Nations", year: 2021, why: "BTS performed Permission to Dance live at the UN General Assembly — the first K-pop group to do so. A message of hope performed on the world's biggest diplomatic stage.", youtubeId: "9SmQOZWNyWE" },
+    { title: "ON — Grand Central Terminal (Tonight Show)", year: 2020, why: "BTS performed ON live at Grand Central Terminal for The Tonight Show — an unforgettable setting for one of their most powerful songs.", youtubeId: "MZh-w2nysuI" },
+    { title: "Boy With Luv — Saturday Night Live", year: 2019, why: "Their SNL debut in 2019 introduced them to a mainstream US audience. The colorful, infectious performance made millions of new fans overnight.", youtubeId: "O4NB73HTlxI" },
+    { title: "BTS Performs a Concert in the Crosswalk", year: 2019, why: "BTS took over a busy New York crosswalk for a full live concert on The Late Late Show with James Corden — one of the most joyful and chaotic BTS moments ever captured on TV.", youtubeId: "A8KQhwmdZIw" }
   ],
   "Dance Practices": [
     { title: "Blood Sweat & Tears — Dance Practice", year: 2016, why: "Choreographed by Son Sung Deuk, this practice video became one of the most studied K-pop dance videos ever. The precision and artistry set a new standard.", youtubeId: "v8z1TtlY1no" },
