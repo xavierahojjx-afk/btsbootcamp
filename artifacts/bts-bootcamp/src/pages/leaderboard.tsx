@@ -1,98 +1,152 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { useLeaderboard } from "@/hooks/useLeaderboard";
-import { useUser } from "@/hooks/useUser";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Trophy, Medal, Award } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Trophy, Medal, Award, Clock, ArrowLeft } from "lucide-react";
+
+function formatTime(ms: number): string {
+  if (ms === 0) return "—";
+  const totalSeconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+}
+
+function ScoreCell({ score, max = 10 }: { score: number; max?: number }) {
+  if (score === 0) return <span className="text-muted-foreground/50">—</span>;
+  return (
+    <span className={score >= 8 ? "text-primary font-bold" : "font-medium"}>
+      {score}/{max}
+    </span>
+  );
+}
 
 export default function Leaderboard() {
   const { leaderboard } = useLeaderboard();
-  const { user } = useUser();
+  const [currentUsername, setCurrentUsername] = useState<string | null>(null);
 
-  const levelValue = { "Advanced": 3, "Intermediate": 2, "Beginner": 1 };
+  useEffect(() => {
+    const stored = localStorage.getItem("bts_quiz_username");
+    if (stored) setCurrentUsername(stored);
+  }, []);
 
   const sorted = [...leaderboard].sort((a, b) => {
-    if (levelValue[a.level] !== levelValue[b.level]) {
-      return levelValue[b.level] - levelValue[a.level];
-    }
-    const scoreA = Math.max(a.preCourseScore || 0, a.postCourseScore || 0);
-    const scoreB = Math.max(b.preCourseScore || 0, b.postCourseScore || 0);
-    if (scoreA !== scoreB) {
-      return scoreB - scoreA;
-    }
-    return b.completedModules.length - a.completedModules.length;
+    if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+    if (a.totalTime !== 0 && b.totalTime !== 0) return a.totalTime - b.totalTime;
+    if (a.totalTime !== 0) return -1;
+    if (b.totalTime !== 0) return 1;
+    return 0;
   });
 
   const getRankIcon = (index: number) => {
-    if (index === 0) return <Trophy className="h-6 w-6 text-yellow-500" />;
-    if (index === 1) return <Medal className="h-6 w-6 text-gray-400" />;
-    if (index === 2) return <Award className="h-6 w-6 text-amber-700" />;
-    return <span className="font-bold text-muted-foreground w-6 text-center">{index + 1}</span>;
+    if (index === 0) return <Trophy className="h-5 w-5 text-yellow-500" />;
+    if (index === 1) return <Medal className="h-5 w-5 text-slate-400" />;
+    if (index === 2) return <Award className="h-5 w-5 text-amber-700" />;
+    return <span className="font-bold text-muted-foreground text-sm w-5 text-center inline-block">{index + 1}</span>;
   };
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="container max-w-4xl mx-auto px-4 py-12 space-y-8"
+      className="container max-w-5xl mx-auto px-4 py-12 space-y-8"
     >
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold text-primary flex items-center justify-center gap-3">
-          <Trophy className="h-10 w-10" />
-          Stanford ARMY Leaderboard
-        </h1>
-        <p className="text-lg text-muted-foreground">See how you stack up against your friends.</p>
+      <div className="flex items-center justify-between">
+        <Link href="/quiz">
+          <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground">
+            <ArrowLeft className="h-4 w-4" /> Back to Quiz
+          </Button>
+        </Link>
       </div>
 
-      <Card className="overflow-hidden border-primary/20 shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-secondary/50 text-muted-foreground uppercase font-semibold">
-              <tr>
-                <th className="px-6 py-4 rounded-tl-lg">Rank</th>
-                <th className="px-6 py-4">Username</th>
-                <th className="px-6 py-4">Level</th>
-                <th className="px-6 py-4 text-center">Top Score</th>
-                <th className="px-6 py-4 text-center rounded-tr-lg">Modules Done</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {sorted.map((u, idx) => {
-                const isMe = user?.username === u.username;
-                const score = Math.max(u.preCourseScore || 0, u.postCourseScore || 0);
-                
-                return (
-                  <tr 
-                    key={u.username} 
-                    className={`transition-colors hover:bg-secondary/20 ${isMe ? 'bg-primary/5 hover:bg-primary/10' : ''}`}
-                  >
-                    <td className="px-6 py-4 flex items-center justify-center">
-                      {getRankIcon(idx)}
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`font-bold ${isMe ? 'text-primary' : ''}`}>
-                        {u.username}
-                        {isMe && <Badge variant="outline" className="ml-2 bg-background">You</Badge>}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <Badge variant="secondary" className={`${u.level === 'Advanced' ? 'bg-primary/20 text-primary' : ''}`}>
-                        {u.level}
-                      </Badge>
-                    </td>
-                    <td className="px-6 py-4 text-center font-mono font-bold text-lg">
-                      {score > 0 ? score : '-'}
-                    </td>
-                    <td className="px-6 py-4 text-center font-mono">
-                      {u.completedModules.length} / 6
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Card>
+      <div className="text-center space-y-3">
+        <h1 className="text-4xl font-bold text-primary flex items-center justify-center gap-3">
+          <Trophy className="h-9 w-9" />
+          Stanford ARMY Leaderboard
+        </h1>
+        <p className="text-muted-foreground">Ranked by total correct answers out of 30. Ties broken by fastest combined time.</p>
+      </div>
+
+      {sorted.length === 0 ? (
+        <Card className="p-16 text-center space-y-4 border-dashed">
+          <Trophy className="h-12 w-12 mx-auto text-muted-foreground/40" />
+          <p className="text-lg font-medium text-muted-foreground">No scores yet.</p>
+          <p className="text-sm text-muted-foreground">Be the first to take the quiz and claim the top spot!</p>
+          <Link href="/quiz">
+            <Button className="mt-4">Take the Quiz</Button>
+          </Link>
+        </Card>
+      ) : (
+        <Card className="overflow-hidden border-primary/20 shadow-xl">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-secondary/50 text-muted-foreground text-xs uppercase font-semibold tracking-wider">
+                <tr>
+                  <th className="px-5 py-4">Rank</th>
+                  <th className="px-5 py-4">Name</th>
+                  <th className="px-5 py-4 text-center">Beginner</th>
+                  <th className="px-5 py-4 text-center">Intermediate</th>
+                  <th className="px-5 py-4 text-center">Advanced</th>
+                  <th className="px-5 py-4 text-center">Total</th>
+                  <th className="px-5 py-4 text-center">
+                    <span className="flex items-center justify-center gap-1">
+                      <Clock className="h-3.5 w-3.5" /> Time
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {sorted.map((entry, idx) => {
+                  const isMe = currentUsername === entry.username;
+                  return (
+                    <tr
+                      key={entry.username}
+                      className={`transition-colors ${isMe ? "bg-primary/5 hover:bg-primary/10" : "hover:bg-secondary/20"}`}
+                    >
+                      <td className="px-5 py-4">
+                        <div className="flex items-center">{getRankIcon(idx)}</div>
+                      </td>
+                      <td className="px-5 py-4">
+                        <span className={`font-semibold ${isMe ? "text-primary" : ""}`}>
+                          {entry.username}
+                          {isMe && (
+                            <Badge variant="outline" className="ml-2 text-xs bg-background">You</Badge>
+                          )}
+                        </span>
+                      </td>
+                      <td className="px-5 py-4 text-center font-mono">
+                        <ScoreCell score={entry.scores.beginner} />
+                      </td>
+                      <td className="px-5 py-4 text-center font-mono">
+                        <ScoreCell score={entry.scores.intermediate} />
+                      </td>
+                      <td className="px-5 py-4 text-center font-mono">
+                        <ScoreCell score={entry.scores.advanced} />
+                      </td>
+                      <td className="px-5 py-4 text-center">
+                        <span className="font-black text-lg text-primary font-mono">
+                          {entry.totalScore}
+                          <span className="text-xs font-normal text-muted-foreground">/30</span>
+                        </span>
+                      </td>
+                      <td className="px-5 py-4 text-center font-mono text-xs text-muted-foreground">
+                        {formatTime(entry.totalTime)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      <p className="text-center text-xs text-muted-foreground">
+        Scores are saved locally in your browser. Take all 3 levels to maximise your total!
+      </p>
     </motion.div>
   );
 }

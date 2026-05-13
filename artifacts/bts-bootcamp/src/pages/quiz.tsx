@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { beginnerQuestions, intermediateQuestions, advancedQuestions, QuizQuestionData } from "@/data/quiz";
@@ -8,8 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useLeaderboard } from "@/hooks/useLeaderboard";
-import { Trophy, ArrowRight, Lock, Unlock, Home, Medal } from "lucide-react";
+import { useLeaderboard, LeaderboardEntry } from "@/hooks/useLeaderboard";
+import { Trophy, ArrowRight, Lock, Unlock, Medal } from "lucide-react";
 import Confetti from "react-confetti";
 
 type Level = "Beginner" | "Intermediate" | "Advanced";
@@ -17,7 +17,8 @@ type Phase = "LevelSelect" | "UsernameEntry" | "Quiz" | "Results";
 
 export default function Quiz() {
   const [, setLocation] = useLocation();
-  const { updateLeaderboard } = useLeaderboard();
+  const { saveEntry } = useLeaderboard();
+  const startTimeRef = useRef<number>(0);
 
   const [scores, setScores] = useState<{ beginner: number | null, intermediate: number | null, advanced: number | null }>({
     beginner: null,
@@ -56,7 +57,6 @@ export default function Quiz() {
     if (level === "Beginner") setQuestions(beginnerQuestions);
     else if (level === "Intermediate") setQuestions(intermediateQuestions);
     else if (level === "Advanced") setQuestions(advancedQuestions);
-    
     setPhase("UsernameEntry");
   };
 
@@ -68,6 +68,7 @@ export default function Quiz() {
     setScore(0);
     setSelectedAnswer(null);
     setIsRevealed(false);
+    startTimeRef.current = Date.now();
     setPhase("Quiz");
   };
 
@@ -90,28 +91,53 @@ export default function Quiz() {
   };
 
   const finishQuiz = () => {
+    const elapsedMs = Date.now() - startTimeRef.current;
+    const levelKey = selectedLevel!.toLowerCase() as "beginner" | "intermediate" | "advanced";
+
     const newScores = { ...scores };
-    if (selectedLevel === "Beginner") {
-      newScores.beginner = Math.max(score, scores.beginner || 0);
-    } else if (selectedLevel === "Intermediate") {
-      newScores.intermediate = Math.max(score, scores.intermediate || 0);
-    } else if (selectedLevel === "Advanced") {
-      newScores.advanced = Math.max(score, scores.advanced || 0);
-    }
-    
+    if (selectedLevel === "Beginner") newScores.beginner = Math.max(score, scores.beginner || 0);
+    else if (selectedLevel === "Intermediate") newScores.intermediate = Math.max(score, scores.intermediate || 0);
+    else if (selectedLevel === "Advanced") newScores.advanced = Math.max(score, scores.advanced || 0);
+
     setScores(newScores);
     localStorage.setItem("bts_quiz_scores", JSON.stringify(newScores));
 
     if (username.trim()) {
-      updateLeaderboard({
+      // Read existing leaderboard entry to preserve times from other levels
+      let existingTimes = { beginner: 0, intermediate: 0, advanced: 0 };
+      try {
+        const stored = localStorage.getItem("bts_leaderboard_v2");
+        if (stored) {
+          const entries: LeaderboardEntry[] = JSON.parse(stored);
+          const existing = entries.find(e => e.username === username.trim());
+          if (existing) existingTimes = { ...existing.times };
+        }
+      } catch (e) {}
+
+      // Only update time for current level if the score improved
+      const prevScore = scores[levelKey] || 0;
+      const times = {
+        ...existingTimes,
+        [levelKey]: score >= prevScore ? elapsedMs : existingTimes[levelKey],
+      };
+
+      const totalScore =
+        (newScores.beginner || 0) +
+        (newScores.intermediate || 0) +
+        (newScores.advanced || 0);
+      const totalTime = times.beginner + times.intermediate + times.advanced;
+
+      saveEntry({
         username: username.trim(),
-        email: `${username.trim()}@quiz.com`,
-        level: selectedLevel || "Beginner",
-        preCourseScore: score,
-        postCourseScore: score,
-        completedModules: [],
-        badges: score >= 8 ? ["Concert Ready"] : [],
-        joinedAt: new Date().toISOString()
+        scores: {
+          beginner: newScores.beginner || 0,
+          intermediate: newScores.intermediate || 0,
+          advanced: newScores.advanced || 0,
+        },
+        times,
+        totalScore,
+        totalTime,
+        updatedAt: new Date().toISOString(),
       });
     }
 
@@ -142,7 +168,7 @@ export default function Quiz() {
             </CardContent>
           </Card>
 
-          <Card className={`transition-colors ${isIntermediateUnlocked ? 'hover:border-primary cursor-pointer' : 'opacity-70 bg-secondary/50'}`} 
+          <Card className={`transition-colors ${isIntermediateUnlocked ? 'hover:border-primary cursor-pointer' : 'opacity-70 bg-secondary/50'}`}
                 onClick={() => isIntermediateUnlocked && handleSelectLevel("Intermediate")}>
             <CardHeader className="text-center">
               <div className="mx-auto bg-primary/10 p-4 rounded-full mb-4 w-fit">
@@ -152,7 +178,7 @@ export default function Quiz() {
               <CardDescription className="pt-2">Unlock by scoring 8+ on Beginner. For those who know the basics.</CardDescription>
             </CardHeader>
             <CardContent className="text-center">
-               {scores.intermediate !== null && (
+              {scores.intermediate !== null && (
                 <p className="text-sm font-medium text-primary">Best Score: {scores.intermediate}/10</p>
               )}
             </CardContent>
@@ -168,11 +194,17 @@ export default function Quiz() {
               <CardDescription className="pt-2">Unlock by scoring 8+ on Intermediate. For true ARMY only.</CardDescription>
             </CardHeader>
             <CardContent className="text-center">
-               {scores.advanced !== null && (
+              {scores.advanced !== null && (
                 <p className="text-sm font-medium text-primary">Best Score: {scores.advanced}/10</p>
               )}
             </CardContent>
           </Card>
+        </div>
+
+        <div className="flex justify-center pt-4">
+          <Button variant="outline" className="gap-2" onClick={() => setLocation("/leaderboard")}>
+            <Trophy className="h-4 w-4" /> View Leaderboard
+          </Button>
         </div>
       </div>
     );
@@ -190,12 +222,13 @@ export default function Quiz() {
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="username">Username</Label>
-                <Input 
-                  id="username" 
-                  value={username} 
-                  onChange={(e) => setUsername(e.target.value)} 
-                  placeholder="e.g. Namjooning94" 
+                <Input
+                  id="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="e.g. Namjooning94"
                   className="text-lg py-6"
+                  onKeyDown={(e) => e.key === "Enter" && username.trim() && startQuiz()}
                 />
               </div>
               <div className="flex gap-4">
@@ -218,7 +251,7 @@ export default function Quiz() {
           <Card className="text-center p-8 border-primary/20 shadow-xl bg-background/95 backdrop-blur">
             <Medal className={`h-20 w-20 mx-auto mb-6 ${passed ? 'text-primary' : 'text-muted-foreground'}`} />
             <h2 className="text-5xl font-black mb-2">{score} / 10</h2>
-            
+
             {passed ? (
               <>
                 <h3 className="text-2xl font-bold text-primary mb-4">Unlocked!</h3>
@@ -241,10 +274,12 @@ export default function Quiz() {
               {!passed && (
                 <Button size="lg" className="w-full text-lg py-6" onClick={startQuiz}>Try Again</Button>
               )}
-              
+
               <div className="flex gap-3 pt-2">
                 <Button variant="outline" className="w-full" onClick={() => setPhase("LevelSelect")}>Change Level</Button>
-                <Button variant="secondary" className="w-full" onClick={() => setLocation("/home")}>Back to Home</Button>
+                <Button variant="secondary" className="w-full gap-1" onClick={() => setLocation("/leaderboard")}>
+                  <Trophy className="h-4 w-4" /> Leaderboard
+                </Button>
               </div>
             </div>
           </Card>
@@ -269,7 +304,7 @@ export default function Quiz() {
       <Card className="border-primary/20 shadow-lg min-h-[400px]">
         <CardContent className="p-8">
           <AnimatePresence mode="wait">
-            <QuizQuestion 
+            <QuizQuestion
               key={currentIdx}
               question={question.q}
               options={question.options}
@@ -281,7 +316,7 @@ export default function Quiz() {
           </AnimatePresence>
 
           {isRevealed && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="mt-8 flex justify-end"

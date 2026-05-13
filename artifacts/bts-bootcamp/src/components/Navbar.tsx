@@ -11,6 +11,7 @@ const links = [
   { href: "/run-bts", label: "Run BTS" },
   { href: "/fun-facts", label: "Fun Facts" },
   { href: "/quiz", label: "Quiz" },
+  { href: "/leaderboard", label: "Leaderboard" },
 ];
 
 export function Navbar() {
