@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { performances } from "@/data/performances";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -68,6 +70,14 @@ export default function Performances() {
           </TabsContent>
         ))}
       </Tabs>
+
+      <div className="flex justify-center pt-4">
+        <Link href="/run-bts">
+          <Button size="lg" variant="outline" className="gap-2 rounded-full px-8">
+            Next: Run BTS <span aria-hidden>→</span>
+          </Button>
+        </Link>
+      </div>
     </motion.div>
   );
 }

@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { runBts } from "@/data/runbts";
 import { Tv } from "lucide-react";
 
@@ -41,6 +43,14 @@ export default function RunBts() {
           ))}
         </div>
       </section>
+
+      <div className="flex justify-center pt-4">
+        <Link href="/fun-facts">
+          <Button size="lg" variant="outline" className="gap-2 rounded-full px-8">
+            Next: Fun Facts <span aria-hidden>→</span>
+          </Button>
+        </Link>
+      </div>
     </motion.div>
   );
 }

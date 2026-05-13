@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { members } from "@/data/members";
 import { MemberCard } from "@/components/MemberCard";
 import arirangCover from "@/assets/arirang-cover.png";
@@ -172,6 +174,14 @@ export default function Bts() {
           </div>
         </div>
       </section>
+
+      <div className="flex justify-center pt-4">
+        <Link href="/music">
+          <Button size="lg" variant="outline" className="gap-2 rounded-full px-8">
+            Next: Music <span aria-hidden>→</span>
+          </Button>
+        </Link>
+      </div>
     </motion.div>
   );
 }

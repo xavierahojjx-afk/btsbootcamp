@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { funFacts } from "@/data/funfacts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -58,6 +60,14 @@ export default function FunFacts() {
           </TabsContent>
         ))}
       </Tabs>
+
+      <div className="flex justify-center pt-8">
+        <Link href="/quiz">
+          <Button size="lg" className="gap-2 rounded-full px-8">
+            Next: Take the Quiz <span aria-hidden>→</span>
+          </Button>
+        </Link>
+      </div>
     </motion.div>
   );
 }

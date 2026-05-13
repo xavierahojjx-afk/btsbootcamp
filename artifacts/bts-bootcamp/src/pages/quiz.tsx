@@ -244,7 +244,7 @@ export default function Quiz() {
               
               <div className="flex gap-3 pt-2">
                 <Button variant="outline" className="w-full" onClick={() => setPhase("LevelSelect")}>Change Level</Button>
-                <Button variant="secondary" className="w-full" onClick={() => setLocation("/leaderboard")}>Leaderboard</Button>
+                <Button variant="secondary" className="w-full" onClick={() => setLocation("/home")}>Back to Home</Button>
               </div>
             </div>
           </Card>

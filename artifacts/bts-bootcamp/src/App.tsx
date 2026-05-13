@@ -11,7 +11,6 @@ import Performances from "@/pages/performances";
 import RunBts from "@/pages/run-bts";
 import FunFacts from "@/pages/fun-facts";
 import Quiz from "@/pages/quiz";
-import Leaderboard from "@/pages/leaderboard";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -30,7 +29,6 @@ function Router() {
       <Route path="/run-bts" component={RunBts} />
       <Route path="/fun-facts" component={FunFacts} />
       <Route path="/quiz" component={Quiz} />
-      <Route path="/leaderboard" component={Leaderboard} />
       <Route component={NotFound} />
     </Switch>
   );

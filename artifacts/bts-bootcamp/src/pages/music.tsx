@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { albums } from "@/data/albums";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -370,6 +372,14 @@ export default function Music() {
             ))}
           </div>
         </section>
+
+        <div className="flex justify-center pt-4">
+          <Link href="/performances">
+            <Button size="lg" variant="outline" className="gap-2 rounded-full px-8">
+              Next: Performances <span aria-hidden>→</span>
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );

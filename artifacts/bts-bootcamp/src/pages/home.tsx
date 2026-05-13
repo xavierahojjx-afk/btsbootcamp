@@ -102,6 +102,14 @@ export default function Home() {
       </section>
 
       <p className="text-center text-sm text-muted-foreground">Made with love by Parul Verma and Xaviera Ho</p>
+
+      <div className="flex justify-center pt-4">
+        <Link href="/bts">
+          <Button size="lg" variant="outline" className="gap-2 rounded-full px-8">
+            Next: Who is BTS <span aria-hidden>→</span>
+          </Button>
+        </Link>
+      </div>
     </motion.div>
   );
 }
