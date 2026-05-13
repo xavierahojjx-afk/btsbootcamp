@@ -26,9 +26,9 @@ export const performances: Record<string, { title: string; year: number; why: st
     { title: "MIC Drop — Dance Practice (MAMA ver.)", year: 2019, why: "The MAMA dance break version of MIC Drop is one of the hardest-hitting routines in BTS's catalog. Intense formations and surgical precision.", youtubeId: "eRkpkveBWyo" }
   ],
   "Interviews": [
-    { title: "BTS — WIRED Autocomplete Interview (2025)", year: 2025, why: "BTS answers the internet's most searched questions about them. Hilarious, surprising, and deeply revealing about how the world sees them.", youtubeId: "qsobCAGiuRU" },
-    { title: "BTS — Hot Ones (2026)", year: 2026, why: "BTS tackles progressively spicier chicken wings while answering probing questions from Sean Evans. The episode broke Hot Ones viewership records.", youtubeId: "K_jmH9YNIWU" },
-    { title: "BTS — WIRED Autocomplete Interview (2019)", year: 2019, why: "An earlier WIRED interview showing a younger, slightly more reserved BTS. Compare this to the 2025 version to see how much they've grown.", youtubeId: "5lfnT1HdmuM" },
-    { title: "BTS — The Tonight Show with Jimmy Fallon (2021)", year: 2021, why: "A full BTS takeover of The Tonight Show. Interviews, performances, behind-the-scenes moments. Jimmy Fallon at his most starstruck.", youtubeId: "QV7lClfeYNY" }
+    { title: "BTS — WIRED Autocomplete Interview", year: 2025, why: "BTS answers the internet's most searched questions about them. Hilarious, surprising, and deeply revealing about how the world sees them.", youtubeId: "qsobCAGiuRU" },
+    { title: "BTS — Hot Ones", year: 2026, why: "BTS tackles progressively spicier chicken wings while answering probing questions from Sean Evans. The episode broke Hot Ones viewership records.", youtubeId: "K_jmH9YNIWU" },
+    { title: "BTS — WIRED Autocomplete Interview (Earlier)", year: 2019, why: "An earlier WIRED interview showing a younger, slightly more reserved BTS. Compare this to the recent version to see how much they've grown.", youtubeId: "5lfnT1HdmuM" },
+    { title: "BTS — The Tonight Show with Jimmy Fallon", year: 2021, why: "A full BTS takeover of The Tonight Show. Interviews, performances, behind-the-scenes moments. Jimmy Fallon at his most starstruck.", youtubeId: "QV7lClfeYNY" }
   ]
 };
