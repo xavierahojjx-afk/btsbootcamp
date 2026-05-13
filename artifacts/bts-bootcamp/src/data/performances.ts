@@ -18,7 +18,12 @@ export const performances: Record<string, { title: string; year: number; why: st
     { title: "Blood Sweat & Tears — Dance Practice", year: 2016, why: "Choreographed by Son Sung Deuk, this practice video became one of the most studied K-pop dance videos ever. The precision and artistry set a new standard.", youtubeId: "v8z1TtlY1no" },
     { title: "IDOL — Dance Practice", year: 2018, why: "A joyful, complex routine blending traditional Korean moves with contemporary hip-hop. The energy in this practice is electric — even without an audience.", youtubeId: "bhWXw56puNY" },
     { title: "Butter — Choreography Video", year: 2021, why: "Smooth, effortless, and perfectly synced to one of their most globally successful songs. This choreography won multiple awards.", youtubeId: "ujf3iJoWgrM" },
-    { title: "DNA — Dance Practice", year: 2017, why: "The dance that helped break BTS worldwide. Complex formations, perfect synchronization, pure joy.", youtubeId: "GEIU_7v40Dw" }
+    { title: "DNA — Dance Practice", year: 2017, why: "The dance that helped break BTS worldwide. Complex formations, perfect synchronization, pure joy.", youtubeId: "GEIU_7v40Dw" },
+    { title: "2.0 — Dance Practice", year: 2025, why: "The official dance practice for 2.0 — clean, precise, and showing BTS's choreography at its most refined.", youtubeId: "A1nu9jg6ciY" },
+    { title: "Permission to Dance — Dance Practice", year: 2021, why: "Bright, inclusive choreography designed to be performed by anyone anywhere — including a version in International Sign Language. Joyful from start to finish.", youtubeId: "0xSFPome3Tc" },
+    { title: "ON — Dance Practice", year: 2020, why: "One of the most physically demanding routines BTS has ever performed. The power and precision here is staggering.", youtubeId: "VkuEzN8IS_o" },
+    { title: "Dynamite — Dance Practice", year: 2020, why: "The retro disco moves that launched BTS into the Billboard Hot 100 #1 spot. Upbeat, polished, and endlessly rewatchable.", youtubeId: "CN4fffh7gmk" },
+    { title: "MIC Drop — Dance Practice (MAMA ver.)", year: 2019, why: "The MAMA dance break version of MIC Drop is one of the hardest-hitting routines in BTS's catalog. Intense formations and surgical precision.", youtubeId: "eRkpkveBWyo" }
   ],
   "Interviews": [
     { title: "BTS — WIRED Autocomplete Interview (2025)", year: 2025, why: "BTS answers the internet's most searched questions about them. Hilarious, surprising, and deeply revealing about how the world sees them.", youtubeId: "qsobCAGiuRU" },
